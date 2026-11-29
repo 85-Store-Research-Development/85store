@@ -34,7 +34,7 @@ export const STORE = {
     qr: ["PayPay", "楽天ペイ", "d払い", "WeChat Pay", "Alipay+"],
   },
   // 取り扱い（新品のブランドと古着の種類）
-  brands: ["River", "VOIRY", "SOWBOW", "Macmahon Knitting Mills", "Building"],
+  brands: ["River", "VOIRY", "SOWBOW", "Macmahon Knitting Mills", "Building", "Unison Special"],
   // ブランドごとのオンラインストアのページ（コレクション。VOIRY はブランドのページ）。無いブランドは載せない
   brandPages: {
     River: "https://shop.85-store.com/collections/river",
@@ -42,6 +42,7 @@ export const STORE = {
     SOWBOW: "https://shop.85-store.com/collections/sowbow",
     "Macmahon Knitting Mills": "https://shop.85-store.com/collections/mcmahon-knitting-mills",
     Building: "https://shop.85-store.com/collections/building",
+    "Unison Special": "https://shop.85-store.com/collections/unison-special",
   } as Record<string, string | undefined>,
   vintage: ["アメリカ古着", "ヨーロッパ古着", "国内ドメブラ古着"],
   // 対象エリア（構造化データの areaServed）
