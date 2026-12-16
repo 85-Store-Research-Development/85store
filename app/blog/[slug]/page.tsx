@@ -5,11 +5,13 @@ import Image from "next/image";
 import { getBlogPostByPath, getAllBlogPosts, getRelatedPosts } from "@/lib/cms";
 import BlogCard, { BlogCardGrid } from "@/components/BlogCard";
 import ImageLightbox from "@/components/ImageLightbox";
+import InstagramEmbeds from "@/components/InstagramEmbeds";
 import SectionHeading from "@/components/SectionHeading";
 import StructuredData from "@/components/StructuredData";
 import { TableOfContents } from "@/components/TableOfContents";
 import { buildTableOfContents } from "@/lib/toc";
 import { optimizeContentImages } from "@/lib/content-images";
+import { tidyInstagramEmbeds } from "@/lib/content-embeds";
 import { largestFromSrcset } from "@/lib/cms-image";
 import { formatDate } from "@/utils/date";
 import { getBlogPostPath, getCategoryListPath, getEyecatch } from "@/utils/blog";
@@ -115,7 +117,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const imageUrl = eyecatch && (eyecatch.url.startsWith("/") ? `${siteUrl}${eyecatch.url}` : eyecatch.url);
   const publishedAt = post.publishedAt || post.createdAt;
   const modifiedAt = post.updatedAt || publishedAt;
-  const { html: tocHtml, headings } = buildTableOfContents(optimizeContentImages(post.content));
+  const { html: tocHtml, headings } = buildTableOfContents(tidyInstagramEmbeds(optimizeContentImages(post.content)));
   // 目次が見出しの文字を読んだあとに、見出しと写真の説明を文節で改行できるようにする
   const contentHtml = phraseShortTextHtml(tocHtml);
   const postUrl = `${siteUrl}${getBlogPostPath(post)}`;
@@ -237,6 +239,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           />
         </div>
         <ImageLightbox />
+        <InstagramEmbeds />
       </article>
 
       {relatedPosts.length > 0 && (
